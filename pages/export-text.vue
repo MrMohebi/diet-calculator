@@ -1,77 +1,136 @@
 <template>
-  <div>
-    <SelectButton v-model="locale" :options="['fa', 'en']" aria-labelledby="lang" class="select-lang"/>
-    <div style="user-select: text; margin: 20px 0 0 0">
-      <div v-if="requiredCalories > 0">
-        <span>{{ $t('dailyRequiredCalories') }}: {{ numberWithCommas(requiredCalories) }} {{ $t('kcl') }}</span>
-      </div>
-
-      <div v-if="requiredProtein[0] > 0">
-        <span>{{ $t('dailyRequiredProteins') }}: {{ numberWithCommas(requiredProtein[0]) }} {{ $t('to') }} {{ numberWithCommas(requiredProtein[1]) }} {{ $t('gram') }}</span>
-      </div>
-
-      <br/>
-
-      <div v-for="(meal, index) in meals">
-        {{ meal.mealName }} =>
-        <span v-for="(food, iFood) in meal.foods">
-          <template v-if="food.fdc_id==-1">
-            {{food.customName}}
-          </template>
-          <template v-else>
-            <span>
-            {{ foods.find(i => i.fdc_id == food.fdc_id)?.[`name_${locale}`] }}
-            </span>
-            <span> [ {{ numberWithCommas(food.amount) }} {{ foodLabelGenerator(food.portions.find(i=>i.id == food.selectedPortionId)) }} ] </span>
-          </template>
-          <span v-if="iFood !== meal.foods.length-1"> - </span>
-
-        </span>
-      </div>
-
-      <br/>
-
-
-      <div>
-        <div v-if="totalNutrients.energy >0">{{ $t('total') }}  {{ $t('energy') }}: {{numberWithCommas(totalNutrients.energy)}} {{ $t('kcl') }}</div>
-        <div v-if="totalNutrients.protein >0">{{ $t('total') }}  {{ $t('protein') }}: {{numberWithCommas(totalNutrients.protein)}} {{ $t('gram') }}</div>
-        <div v-if="totalNutrients.carbohydrate >0">{{ $t('total') }}  {{ $t('carbohydrate') }}: {{numberWithCommas(totalNutrients.carbohydrate)}} {{ $t('gram') }}</div>
-        <div v-if="totalNutrients.sugar >0">{{ $t('total') }}  {{ $t('sugar') }}: {{numberWithCommas(totalNutrients.sugar)}} {{ $t('gram') }}</div>
-        <div v-if="totalNutrients.fiber >0">{{ $t('total') }}  {{ $t('fiber') }}: {{numberWithCommas(totalNutrients.fiber)}} {{ $t('gram') }}</div>
-      </div>
-
-
+  <main id="main" class="export">
+    <div class="bar">
+      <NuxtLink to="/" class="btn btn-ghost back">
+        <AppIcon name="arrow-back" :size="16"/>{{ $t('backToPlanner') }}
+      </NuxtLink>
+      <button type="button" class="btn btn-primary" @click="copy">
+        <AppIcon :name="copied ? 'check' : 'copy'" :size="16"/>{{ copied ? $t('copied') : $t('copyText') }}
+      </button>
     </div>
-  </div>
+
+    <h1>{{ $t('planAsText') }}</h1>
+    <p class="lead">{{ $t('planAsTextLead') }}</p>
+
+    <pre class="sheet">{{ text }}</pre>
+  </main>
 </template>
 
 <script setup lang="ts">
-
-definePageMeta({
-  layout: "empty"
-})
-
-const {locale} = useI18n()
 import {useNutrients} from "~/composables/nutrients/useNutrients";
 import {useTdee} from "~/composables/tdee/useTdee";
-import numberWithCommas from "~/utils/numberWithCommas";
 import {useFoods} from "~/composables/foods/useFoods";
+import {useToast} from "~/composables/useToast";
+import {NUTRIENTS} from "~/consts/nutrients";
 
-const {getFoods, foods} = useFoods()
-const {
-  meals,
-  totalNutrients,
-  foodLabelGenerator
-} = useNutrients()
-
+const {t} = useI18n()
+const {fmt} = useFormat()
+const {getFoods, foodName} = useFoods()
+const {meals, totalNutrients, mealTotals, portionLabel} = useNutrients()
 const {requiredCalories, requiredProtein} = useTdee()
+const {show} = useToast()
 
-onMounted(()=>{
-  getFoods()
+const copied = ref(false)
+
+const unitOf = (unit: 'kcal' | 'g') => unit === 'kcal' ? t('kcal') : t('gramShort')
+
+const text = computed(() => {
+  const lines: string[] = []
+
+  if (requiredCalories.value) {
+    lines.push(`${t('dailyRequiredCalories')}: ${fmt(requiredCalories.value)} ${t('kcal')}`)
+  }
+  if (requiredProtein.value) {
+    lines.push(`${t('dailyRequiredProteins')}: ${t('range', {from: fmt(requiredProtein.value[0]), to: fmt(requiredProtein.value[1])})} ${t('gramShort')}`)
+  }
+  if (lines.length) lines.push('')
+
+  meals.value.forEach((meal, i) => {
+    const foods = meal.foods.filter(f => f.fdc_id !== 0)
+    lines.push(`${meal.mealName || t('untitledMeal')} (${fmt(Math.max(mealTotals.value[i].energy, 0))} ${t('kcal')})`)
+    if (!foods.length) {
+      lines.push(`  ${t('emptyMeal')}`)
+    }
+    for (const food of foods) {
+      if (food.fdc_id === -1) {
+        lines.push(`  • ${food.customName || t('customFood')}`)
+      } else {
+        const portion = food.portions.find(p => p.id == food.selectedPortionId)
+        lines.push(`  • ${foodName(food.fdc_id)}: ${fmt(food.amount)} ${portionLabel(portion)}`)
+      }
+    }
+    lines.push('')
+  })
+
+  lines.push(`${t('total')}:`)
+  for (const n of NUTRIENTS) {
+    if (totalNutrients.value[n.key] >= 0) {
+      lines.push(`  ${t(n.key)}: ${fmt(totalNutrients.value[n.key])} ${unitOf(n.unit)}`)
+    }
+  }
+
+  return lines.join('\n')
 })
 
+const copy = async () => {
+  try {
+    await navigator.clipboard.writeText(text.value)
+    copied.value = true
+    setTimeout(() => (copied.value = false), 2000)
+  } catch {
+    show({tone: 'error', message: t('copyFailed')})
+  }
+}
+
+onMounted(() => {
+  getFoods()
+})
 </script>
 
 <style scoped lang="scss">
+.export {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+}
 
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.back {
+  margin-inline-start: -10px;
+  text-decoration: none;
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.sheet {
+  margin: 16px 0 0;
+  padding: 20px 22px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  font-variant-numeric: tabular-nums;
+}
 </style>

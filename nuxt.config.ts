@@ -20,9 +20,13 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title:"Diet Calculator",
+      title: "Diet Calculator",
       charset: "utf-8",
-      meta: [{ name: "theme-color", content: "#36ff00" }],
+      viewport: "width=device-width, initial-scale=1, viewport-fit=cover",
+      meta: [
+        { name: "theme-color", content: "#2B211C" },
+        { name: "description", content: "Turn your body data into daily calorie and protein targets, then build a day of meals from real food data." },
+      ],
       link: [
         {
           rel: "icon",
@@ -30,7 +34,6 @@ export default defineNuxtConfig({
           href: "/favicon.png",
         },
         {
-          hid: "apple-touch-icon",
           rel: "apple-touch-icon",
           type: "image/png",
           href: "/favicon.png",
@@ -39,15 +42,10 @@ export default defineNuxtConfig({
     },
   },
   modules: [
-    'nuxt-primevue',
     '@nuxtjs/i18n',
     '@pinia/nuxt',
   ],
-  primevue: {
-    /* Options */
-  },
   i18n: {
-    // Module Options
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: 'dc-lang',
@@ -56,11 +54,6 @@ export default defineNuxtConfig({
     },
   },
   css: [
-    'primevue/resources/themes/aura-light-green/theme.css',
-    'primeicons/primeicons.css',
-    'animate.css',
-    'tippy.js/dist/tippy.css',
-    'shareon/css',
     join(currentDir, './assets/css/main.scss'),
   ],
   // @ts-ignore
@@ -69,11 +62,6 @@ export default defineNuxtConfig({
       driver: 'fs',
       base: './.data/db'
     }
-  },
-  vite: {
-    optimizeDeps: {
-      include: ["qs"],
-    },
   },
   nitro: {
     prerender: {

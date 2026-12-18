@@ -1,23 +1,30 @@
 <template>
-  <div :style="{maxWidth:$isMobile? '100%': '70%'}"  class="mx-auto" >
-    <SelectButton v-if="!$isMobile" v-model="locale" :options="['fa', 'en']" aria-labelledby="lang"  class="select-lang"/>
-    <slot />
+  <div class="shell">
+    <a href="#main" class="skip">{{ $t('skipToContent') }}</a>
+    <AppHeader/>
+    <slot/>
+    <ToastHost/>
   </div>
 </template>
 
-<script setup lang="ts">
-
-const { $isMobile } = useNuxtApp()
-
-const { locale } = useI18n()
-</script>
-
 <style scoped lang="scss">
-.select-lang{
-  :deep(.p-button-label){
-    font-size: 12px;
-  }
+.shell {
+  min-height: 100dvh;
 }
 
+.skip {
+  position: absolute;
+  z-index: 100;
+  top: -100px;
+  inset-inline-start: 12px;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--walnut);
+  font-weight: 700;
 
+  &:focus {
+    top: 8px;
+  }
+}
 </style>

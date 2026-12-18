@@ -16,7 +16,12 @@ export const useDBStore = defineStore("db", {
         {
             if(this.supabase == null){
                 const config = useRuntimeConfig()
-                this.supabase = createClient(config.public.SUPABASE_URL, config.public.SUPABASE_KEY)
+                try {
+                    this.supabase = createClient(config.public.SUPABASE_URL, config.public.SUPABASE_KEY)
+                } catch (e) {
+                    // Missing SUPABASE_URL / SUPABASE_KEY: sharing is unavailable.
+                    console.error(e)
+                }
             }
         },
     },
