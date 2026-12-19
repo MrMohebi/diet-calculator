@@ -1,5 +1,5 @@
 import {type IFcdRes} from "~/inteface/fdcRes";
-import { useNutrientsStore} from "~/composables/nutrients/nutrients.store";
+import {newFood, useNutrientsStore, GRAM_PORTION} from "~/composables/nutrients/nutrients.store";
 import type {
     IFood,
     IMeal,
@@ -7,293 +7,222 @@ import type {
     INutrientsIn100g,
     IPortion,
 } from "~/composables/nutrients/nutrients.interface";
-import type {MeterItem} from "primevue/metergroup";
+import {EMPTY_NUTRIENTS, NUTRIENTS, type NutrientKey} from "~/consts/nutrients";
 
+export type FoodStatus = 'loading' | 'error'
+
+export interface IMealShare {
+    index: number
+    label: string
+    value: number
+}
+
+const foodKey = (iMeal: number, iFood: number) => `${iMeal}-${iFood}`
 
 export const useNutrients = () => {
-    const {t, locale} = useI18n()
+    const {t} = useI18n()
     const {meals} = storeToRefs(useNutrientsStore())
+    const foodStatus = useState<Record<string, FoodStatus>>('foodStatus', () => ({}))
 
-    const DEFAULT_FOOD:IFood = {
-        fdc_id:0,
-        amount:100,
-        customName:"",
-        portions:[
-            {
-                id: 0,
-                gramWeight: 1,
-                amount: 100,
-                modifier: 'gram',
-                label: 'gram',
-            }
-        ],
-        nutrientsIn100g:{fiber: -1, protein: -1, sugar: -1, carbohydrate: -1, energy: -1},
-        selectedPortionId:0
-    }
-    const DEFAULT_MEAL:IMeal = {mealName: t('meal'), foods:[structuredClone(DEFAULT_FOOD)]}
-    const COLORS = ['#c7522a', '#e5c185', '#fbf2c4', '#74a892', '#008585', '#003f5c', '#58508d',  '#bc5090', '#ff6361', '#ffa600']
-
-
-    const isLoadingFoodData = reactive({})
-
-    const onAddFood = (mealIndex:number)=>{
-        meals.value[mealIndex].foods.push(structuredClone(DEFAULT_FOOD))
+    // ---------------------------------------------------------------
+    // Structure
+    // ---------------------------------------------------------------
+    const onAddFood = (mealIndex: number) => {
+        meals.value[mealIndex].foods.push(newFood())
     }
 
-    const onRemoveFood =(mealIndex:number, foodIndex:number) => {
-        if(meals.value[mealIndex].foods.length > 1)
-            meals.value[mealIndex].foods.splice(foodIndex,1)
+    const onRemoveFood = (mealIndex: number, foodIndex: number) => {
+        meals.value[mealIndex].foods.splice(foodIndex, 1)
+        foodStatus.value = {}
     }
+
     const onAddMeal = () => {
-        const newMeal = structuredClone(DEFAULT_MEAL)
-        newMeal.mealName += " " + (meals.value.length+1)
-        meals.value.push(newMeal)
+        meals.value.push({
+            mealName: `${t('meal')} ${meals.value.length + 1}`,
+            foods: [newFood()],
+        })
     }
 
-    const onRemoveMeal = (index:number) =>{
-        if(meals.value.length > 1)
-            meals.value.splice(index,1)
+    const onRemoveMeal = (index: number): IMeal | undefined => {
+        if (meals.value.length <= 1) return undefined
+        const [removed] = meals.value.splice(index, 1)
+        foodStatus.value = {}
+        return removed
     }
 
-    const fcdAdaptor = (fcdRes:IFcdRes): { nutrientsIn100g: INutrientsIn100g; portions:IPortion[] } =>{
-        let energy =
-            fcdRes.foodNutrients.find(i=>i.nutrient.number==(208).toString())?.amount ??
-            fcdRes.foodNutrients.find(i=>i.nutrient.number==(957).toString())?.amount ??
-            -1
+    const restoreMeal = (index: number, meal: IMeal) => {
+        meals.value.splice(Math.min(index, meals.value.length), 0, meal)
+    }
 
-        const nutrientsIn100g = {
-            protein:fcdRes.foodNutrients.find(i=>i.nutrient.number==(203).toString())?.amount??-1,
-            energy: energy,
-            carbohydrate:fcdRes.foodNutrients.find(i=>i.nutrient.number==(205).toString())?.amount??-1,
-            sugar:fcdRes.foodNutrients.find(i=>i.nutrient.number==(269.3).toString())?.amount??-1,
-            fiber:fcdRes.foodNutrients.find(i=>i.nutrient.number==(291).toString())?.amount??-1,
+    // ---------------------------------------------------------------
+    // FoodData Central
+    // ---------------------------------------------------------------
+    const fcdAdaptor = (fcdRes: IFcdRes): { nutrientsIn100g: INutrientsIn100g; portions: IPortion[] } => {
+        const find = (n: string) => fcdRes.foodNutrients.find(i => i.nutrient.number == n)?.amount
+        const nutrientsIn100g: INutrientsIn100g = {
+            protein: find('203') ?? -1,
+            energy: find('208') ?? find('957') ?? -1,
+            carbohydrate: find('205') ?? -1,
+            sugar: find('269.3') ?? -1,
+            fiber: find('291') ?? -1,
         }
-        let portions:IPortion[] = [
-            {
-                id: 0,
-                gramWeight: 1,
-                amount: 100,
-                modifier: 'gram',
-                label: 'gram',
+        const portions: IPortion[] = [{...GRAM_PORTION}]
+        for (const portion of fcdRes.foodPortions ?? []) {
+            let label = portion.modifier
+            if (!!portion?.portionDescription) {
+                label = portion.portionDescription
             }
-        ]
-        if(!!fcdRes.foodPortions && fcdRes.foodPortions.length > 0){
-            for (const portion of fcdRes.foodPortions) {
-                let label = portion.modifier
-                if(!!portion?.portionDescription){
-                    label = portion.portionDescription
-                }
-                if(portion?.measureUnit?.id !== 9999){
-                    label = portion.measureUnit.abbreviation
-                }
-
-                portions.push({
-                    id: portion.id,
-                    gramWeight:portion.gramWeight,
-                    amount:portion.amount,
-                    modifier:portion.modifier,
-                    label,
-                    measureUnit:portion.measureUnit.id !== 9999 ? portion.measureUnit : {} as IMeasureUnit
-                })
+            if (portion?.measureUnit?.id !== 9999) {
+                label = portion.measureUnit.abbreviation
             }
+            portions.push({
+                id: portion.id,
+                gramWeight: portion.gramWeight,
+                amount: portion.amount,
+                modifier: portion.modifier,
+                label,
+                measureUnit: portion.measureUnit.id !== 9999 ? portion.measureUnit : {} as IMeasureUnit
+            })
         }
-
-        return {
-            nutrientsIn100g,
-            portions
-        }
+        return {nutrientsIn100g, portions}
     }
 
-    const foodLabelGenerator = (portion:IPortion) =>{
-        const label = t(portion.label,{}, {default:portion.label, fallbackWarn:false, missingWarn:false})
-        const gramGuide = `(${portion.gramWeight} ${t('gram')})`
-        if(portion.id > 0){
-            return label + gramGuide
+    const portionLabel = (portion: IPortion | undefined) => {
+        if (!portion) return ''
+        const label = t(portion.label, {}, {default: portion.label, fallbackWarn: false, missingWarn: false})
+        if (portion.id > 0) {
+            return `${label} (${portion.gramWeight} ${t('gramShort')})`
         }
         return label
     }
 
-    const onChangeFood = async (fcd_id:number, indexMeal:number, indexFood:number) => {
-        // @ts-ignore
-        isLoadingFoodData[indexMeal.toString()+indexFood.toString()] = true
-
-        if(fcd_id>0){
-            const res = await $fetch<IFcdRes>(`/api/food/${fcd_id}`)
+    const loadFoodData = async (iMeal: number, iFood: number) => {
+        const food = meals.value[iMeal]?.foods[iFood]
+        if (!food || food.fdc_id <= 0) return
+        const key = foodKey(iMeal, iFood)
+        const requestedId = food.fdc_id
+        foodStatus.value = {...foodStatus.value, [key]: 'loading'}
+        try {
+            const res = await $fetch<IFcdRes>(`/api/food/${requestedId}`)
+            // The user may have picked another food while this was loading.
+            if (food.fdc_id !== requestedId) return
             const data = fcdAdaptor(res)
-
-            meals.value[indexMeal].foods[indexFood].nutrientsIn100g = data.nutrientsIn100g
-            meals.value[indexMeal].foods[indexFood].portions = data.portions
-            meals.value[indexMeal].foods[indexFood].selectedPortionId = 0
-        }else {
-
-
-
-        }
-
-        // @ts-ignore
-        isLoadingFoodData[indexMeal.toString()+indexFood.toString()] = false
-    }
-
-    const onChangePortion = (indexMeal:number, indexFood:number) =>{
-        const selectedPortion = meals.value[indexMeal].foods[indexFood].portions.find(i=>i.id == meals.value[indexMeal].foods[indexFood].selectedPortionId)
-        if(!!selectedPortion){
-            meals.value[indexMeal].foods[indexFood].amount = selectedPortion?.amount ?? 1
+            food.nutrientsIn100g = data.nutrientsIn100g
+            food.portions = data.portions
+            food.selectedPortionId = 0
+            food.amount = 100
+            const {[key]: _, ...rest} = foodStatus.value
+            foodStatus.value = rest
+        } catch (e) {
+            console.error(e)
+            foodStatus.value = {...foodStatus.value, [key]: 'error'}
         }
     }
 
-    const howMuchAsGram = (food:IFood) =>{
-        const selectedPortion = food.portions.find(i=>i.id == food.selectedPortionId)
-        if(selectedPortion == undefined){
+    const onChangeFood = async (iMeal: number, iFood: number, fdcId: number) => {
+        const food = meals.value[iMeal].foods[iFood]
+        food.fdc_id = fdcId
+        food.nutrientsIn100g = EMPTY_NUTRIENTS()
+        food.portions = [{...GRAM_PORTION}]
+        food.selectedPortionId = 0
+        food.amount = 100
+        if (fdcId > 0) {
+            await loadFoodData(iMeal, iFood)
+        }
+    }
+
+    const onChangePortion = (iMeal: number, iFood: number) => {
+        const food = meals.value[iMeal].foods[iFood]
+        const selectedPortion = food.portions.find(i => i.id == food.selectedPortionId)
+        if (selectedPortion) {
+            food.amount = selectedPortion.id === 0 ? 100 : (selectedPortion.amount || 1)
+        }
+    }
+
+    const statusOf = (iMeal: number, iFood: number): FoodStatus | undefined => foodStatus.value[foodKey(iMeal, iFood)]
+
+    // ---------------------------------------------------------------
+    // Arithmetic. -1 means "unknown" and never counts toward a sum.
+    // ---------------------------------------------------------------
+    const howMuchAsGram = (food: IFood) => {
+        const selectedPortion = food.portions.find(i => i.id == food.selectedPortionId)
+        if (!selectedPortion || !food.amount || food.amount < 0) {
             return -1
         }
         return selectedPortion.gramWeight * food.amount
     }
 
-    const calcNutrient = (amountGram:number, nutrientIn100g:number|null|undefined) =>{
-        if(!nutrientIn100g || nutrientIn100g < 0){
+    const calcNutrient = (amountGram: number, nutrientIn100g: number | null | undefined) => {
+        if (amountGram < 0 || nutrientIn100g === null || nutrientIn100g === undefined || nutrientIn100g < 0) {
             return -1
         }
         return Math.round((amountGram * nutrientIn100g) / 100)
     }
 
-
-    const calculateFoodNutrients = (food:IFood)=>{
-        const asGram = howMuchAsGram(food)
-        return [
-            {
-                fiber:calcNutrient(asGram, food.nutrientsIn100g.fiber),
-                protein:calcNutrient(asGram, food.nutrientsIn100g.protein),
-                sugar:calcNutrient(asGram, food.nutrientsIn100g.sugar),
-                energy:calcNutrient(asGram, food.nutrientsIn100g.energy),
-                carbohydrate:calcNutrient(asGram, food.nutrientsIn100g.carbohydrate),
+    const calculateFoodNutrients = (food: IFood): INutrientsIn100g => {
+        // Custom foods are entered as totals for the portion eaten.
+        if (food.fdc_id === -1) {
+            const n = food.nutrientsIn100g
+            return {
+                energy: n.energy >= 0 ? Math.round(n.energy) : -1,
+                protein: n.protein >= 0 ? Math.round(n.protein) : -1,
+                carbohydrate: n.carbohydrate >= 0 ? Math.round(n.carbohydrate) : -1,
+                sugar: n.sugar >= 0 ? Math.round(n.sugar) : -1,
+                fiber: n.fiber >= 0 ? Math.round(n.fiber) : -1,
             }
-        ]
-    }
-
-    const calculateMaleNutrients = (mealFoods:IFood[]) =>{
-        const result = {
-            fiber:-1,
-            protein:-1,
-            sugar:-1,
-            energy:-1,
-            carbohydrate:-1,
         }
-        mealFoods.forEach(item=>{
-            const calculatedFood = calculateFoodNutrients(item)[0]
-            Object.keys(calculatedFood).forEach(key=>{
-                // @ts-ignore
-                if(calculatedFood[key]>=0){
-                    // @ts-ignore
-                    if(result[key] < 0){
-                        // @ts-ignore
-                        result[key] = 0
-                    }
-                    // @ts-ignore
-                    result[key] += calculatedFood[key]
-                }
-            })
-
-        })
-        return [result]
+        const asGram = howMuchAsGram(food)
+        return {
+            energy: calcNutrient(asGram, food.nutrientsIn100g.energy),
+            protein: calcNutrient(asGram, food.nutrientsIn100g.protein),
+            carbohydrate: calcNutrient(asGram, food.nutrientsIn100g.carbohydrate),
+            sugar: calcNutrient(asGram, food.nutrientsIn100g.sugar),
+            fiber: calcNutrient(asGram, food.nutrientsIn100g.fiber),
+        }
     }
 
-    const totalNutrients = computed(():INutrientsIn100g=>{
-        const result:INutrientsIn100g = {fiber:-1, protein:-1, sugar:-1, energy:-1, carbohydrate:-1,}
-        meals.value.forEach(meal=>{
-            const mealNutrients = calculateMaleNutrients(meal.foods)[0]
-            Object.keys(mealNutrients).forEach(key=>{
-                // @ts-ignore
-                if(mealNutrients[key]>=0){
-                    // @ts-ignore
-                    if(result[key] < 0){
-                        // @ts-ignore
-                        result[key] = 0
-                    }
-                    // @ts-ignore
-                    result[key] += mealNutrients[key]
+    const sumNutrients = (items: INutrientsIn100g[]): INutrientsIn100g => {
+        const result = EMPTY_NUTRIENTS()
+        for (const item of items) {
+            for (const {key} of NUTRIENTS) {
+                if (item[key] >= 0) {
+                    result[key] = Math.max(result[key], 0) + item[key]
                 }
-            })
-        })
-        return result
-    })
-
-
-    const energyMeter = computed(():MeterItem[] =>{
-        const result:MeterItem[] = []
-        const total = totalNutrients.value.energy
-        meals.value.forEach((meal,index)=>{
-            const mealNutrients = calculateMaleNutrients(meal.foods)[0]
-            if(mealNutrients.energy >=0){
-                result.push({ label: meal.mealName, color: COLORS[index] ?? COLORS[1], value: (mealNutrients.energy/total)*100, icon:""})
             }
-        })
+        }
         return result
-    })
+    }
 
-    const proteinMeter = computed(():MeterItem[] =>{
-        const result:MeterItem[] = []
-        const total = totalNutrients.value.protein
-        meals.value.forEach((meal,index)=>{
-            const mealNutrients = calculateMaleNutrients(meal.foods)[0]
-            if(mealNutrients.protein >=0){
-                result.push({ label: meal.mealName, color: COLORS[index] ?? COLORS[1], value: (mealNutrients.protein/total)*100, icon:""})
-            }
-        })
-        return result
-    })
-    const carbohydrateMeter = computed(():MeterItem[] =>{
-        const result:MeterItem[] = []
-        const total = totalNutrients.value.carbohydrate
-        meals.value.forEach((meal,index)=>{
-            const mealNutrients = calculateMaleNutrients(meal.foods)[0]
-            if(mealNutrients.carbohydrate >=0){
-                result.push({ label: meal.mealName, color: COLORS[index] ?? COLORS[1], value: (mealNutrients.carbohydrate/total)*100, icon:""})
-            }
-        })
-        return result
-    })
-    const sugarMeter = computed(():MeterItem[] =>{
-        const result:MeterItem[] = []
-        const total = totalNutrients.value.sugar
-        meals.value.forEach((meal,index)=>{
-            const mealNutrients = calculateMaleNutrients(meal.foods)[0]
-            if(mealNutrients.sugar >=0){
-                result.push({ label: meal.mealName, color: COLORS[index] ?? COLORS[1], value: (mealNutrients.sugar/total)*100, icon:""})
-            }
-        })
-        return result
-    })
-    const fiberMeter = computed(():MeterItem[] =>{
-        const result:MeterItem[] = []
-        const total = totalNutrients.value.fiber
-        meals.value.forEach((meal,index)=>{
-            const mealNutrients = calculateMaleNutrients(meal.foods)[0]
-            if(mealNutrients.fiber >=0){
-                result.push({ label: meal.mealName, color: COLORS[index] ?? COLORS[1], value: (mealNutrients.fiber/total)*100, icon:""})
-            }
-        })
-        return result
-    })
+    const calculateMealNutrients = (mealFoods: IFood[]): INutrientsIn100g =>
+        sumNutrients(mealFoods.map(calculateFoodNutrients))
 
+    const mealTotals = computed(() => meals.value.map(meal => calculateMealNutrients(meal.foods)))
 
-    return{
+    const totalNutrients = computed((): INutrientsIn100g => sumNutrients(mealTotals.value))
+
+    const mealShares = (key: NutrientKey): IMealShare[] =>
+        meals.value
+            .map((meal, index) => ({index, label: meal.mealName, value: Math.max(mealTotals.value[index][key], 0)}))
+
+    const hasAnyFood = computed(() => meals.value.some(meal => meal.foods.some(food => food.fdc_id !== 0)))
+
+    return {
+        meals,
         totalNutrients,
-        isLoadingFoodData,
+        mealTotals,
+        mealShares,
+        hasAnyFood,
         calculateFoodNutrients,
+        calculateMealNutrients,
         onChangeFood,
         onAddFood,
         onRemoveFood,
         onAddMeal,
         onRemoveMeal,
-        calculateMaleNutrients,
-        meals,
-        energyMeter,
-        proteinMeter,
-        carbohydrateMeter,
-        sugarMeter,
-        fiberMeter,
+        restoreMeal,
         onChangePortion,
-        foodLabelGenerator,
+        loadFoodData,
+        statusOf,
+        portionLabel,
     }
-
 }

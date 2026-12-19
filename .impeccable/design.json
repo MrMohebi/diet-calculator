@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T11:03:35.412Z",
+  "title": "Design System: Diet Calculator",
+  "extensions": {
+    "colorMeta": {
+      "walnut": {
+        "role": "primary",
+        "displayName": "Walnut",
+        "canonical": "oklch(25.8% 0.018 48.0)",
+        "tonalRamp": [
+          "#0d0b09",
+          "#2a2421",
+          "#49403c",
+          "#695f59",
+          "#8b807a",
+          "#ada39e",
+          "#cfc7c3",
+          "#f1edec"
+        ]
+      },
+      "walnut-2": {
+        "role": "primary",
+        "displayName": "Walnut 2",
+        "canonical": "oklch(31.2% 0.021 51.9)",
+        "tonalRamp": [
+          "#0d0a09",
+          "#2a2320",
+          "#4a403a",
+          "#6a5e58",
+          "#8c7f78",
+          "#aea29c",
+          "#d0c7c2",
+          "#f2edeb"
+        ]
+      },
+      "walnut-3": {
+        "role": "primary",
+        "displayName": "Walnut 3",
+        "canonical": "oklch(37.6% 0.025 54.5)",
+        "tonalRamp": [
+          "#0d0a09",
+          "#2b231f",
+          "#4a3f38",
+          "#6c5e56",
+          "#8d7f76",
+          "#afa29a",
+          "#d1c7c1",
+          "#f2edea"
+        ]
+      },
+      "on-walnut": {
+        "role": "primary",
+        "displayName": "On Walnut",
+        "canonical": "oklch(95.8% 0.007 88.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262523",
+          "#43423f",
+          "#63615d",
+          "#84827e",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "on-walnut-muted": {
+        "role": "primary",
+        "displayName": "On Walnut Muted",
+        "canonical": "oklch(78.9% 0.021 65.1)",
+        "tonalRamp": [
+          "#0d0b09",
+          "#29241f",
+          "#484039",
+          "#695f57",
+          "#8a8077",
+          "#aca39b",
+          "#cfc8c1",
+          "#f1eeeb"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Whitewash Ground",
+        "canonical": "oklch(94.9% 0.007 124.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#41423f",
+          "#60625e",
+          "#81837f",
+          "#a4a6a2",
+          "#c8c9c7",
+          "#eeefed"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "panel-2": {
+        "role": "neutral",
+        "displayName": "Panel 2",
+        "canonical": "oklch(97.4% 0.005 117.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424240",
+          "#61625f",
+          "#82837f",
+          "#a5a5a2",
+          "#c9c9c7",
+          "#eeeeed"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(89.5% 0.011 112.4)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252522",
+          "#42423d",
+          "#61625c",
+          "#82837c",
+          "#a5a6a0",
+          "#c9cac5",
+          "#eeefec"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Rule Soft",
+        "canonical": "oklch(94.6% 0.008 121.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#41433f",
+          "#60625d",
+          "#81837e",
+          "#a4a6a1",
+          "#c8cac6",
+          "#eeefed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(23.0% 0.015 48.1)",
+        "tonalRamp": [
+          "#0d0b0a",
+          "#292421",
+          "#47403d",
+          "#685f5b",
+          "#89807c",
+          "#aca39f",
+          "#cec8c4",
+          "#f1eeec"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "oklch(38.3% 0.016 55.9)",
+        "tonalRamp": [
+          "#0d0b09",
+          "#292421",
+          "#47403c",
+          "#685f5a",
+          "#89807a",
+          "#aca39e",
+          "#cec8c3",
+          "#f1eeec"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "oklch(50.2% 0.016 60.3)",
+        "tonalRamp": [
+          "#0d0b09",
+          "#292421",
+          "#47413b",
+          "#676059",
+          "#89817a",
+          "#aba39d",
+          "#cec8c3",
+          "#f1eeec"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint",
+        "canonical": "oklch(55.0% 0.013 63.2)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282421",
+          "#46413d",
+          "#66605b",
+          "#87817c",
+          "#aaa49f",
+          "#cdc8c4",
+          "#f0eeec"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "oklch(71.8% 0.012 71.9)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272521",
+          "#45413d",
+          "#65605b",
+          "#86817b",
+          "#a9a49f",
+          "#ccc8c4",
+          "#f0eeec"
+        ]
+      },
+      "energy": {
+        "role": "secondary",
+        "displayName": "Saffron",
+        "canonical": "oklch(74.2% 0.151 74.3)",
+        "tonalRamp": [
+          "#150800",
+          "#3d1b00",
+          "#653400",
+          "#8d5200",
+          "#b17400",
+          "#d19947",
+          "#ebc189",
+          "#ffebd1"
+        ]
+      },
+      "protein": {
+        "role": "secondary",
+        "displayName": "Barberry",
+        "canonical": "oklch(55.3% 0.186 22.5)",
+        "tonalRamp": [
+          "#1c0203",
+          "#4d0009",
+          "#7e091a",
+          "#ab2a32",
+          "#d35053",
+          "#f37c7a",
+          "#ffada9",
+          "#ffe2df"
+        ]
+      },
+      "carbohydrate": {
+        "role": "secondary",
+        "displayName": "Borage",
+        "canonical": "oklch(55.1% 0.152 295.1)",
+        "tonalRamp": [
+          "#0d071a",
+          "#29194a",
+          "#483079",
+          "#684ea5",
+          "#8970ca",
+          "#ab95e8",
+          "#cdbefd",
+          "#f0eaff"
+        ]
+      },
+      "sugar": {
+        "role": "secondary",
+        "displayName": "Damask Rose",
+        "canonical": "oklch(69.8% 0.133 7.3)",
+        "tonalRamp": [
+          "#170508",
+          "#42111e",
+          "#6d2538",
+          "#974055",
+          "#bd6276",
+          "#dd8999",
+          "#f6b5c0",
+          "#ffe5ea"
+        ]
+      },
+      "fiber": {
+        "role": "secondary",
+        "displayName": "Pistachio",
+        "canonical": "oklch(63.4% 0.131 130.8)",
+        "tonalRamp": [
+          "#060e01",
+          "#172c00",
+          "#2e4c00",
+          "#496e1d",
+          "#6a9041",
+          "#8fb26d",
+          "#b8d4a0",
+          "#e6f4db"
+        ]
+      },
+      "energy-ink": {
+        "role": "secondary",
+        "displayName": "Saffron Ink",
+        "canonical": "oklch(50.1% 0.113 64.2)",
+        "tonalRamp": [
+          "#140801",
+          "#3a1d00",
+          "#623600",
+          "#885317",
+          "#ac753d",
+          "#cc9969",
+          "#e8c19d",
+          "#feebda"
+        ]
+      },
+      "protein-ink": {
+        "role": "secondary",
+        "displayName": "Barberry Ink (danger)",
+        "canonical": "oklch(47.9% 0.164 22.3)",
+        "tonalRamp": [
+          "#1a0304",
+          "#49070e",
+          "#781920",
+          "#a43539",
+          "#cb5959",
+          "#eb8280",
+          "#ffb1ad",
+          "#ffe4e1"
+        ]
+      },
+      "carbohydrate-ink": {
+        "role": "secondary",
+        "displayName": "Borage Ink",
+        "canonical": "oklch(45.7% 0.153 292.9)",
+        "tonalRamp": [
+          "#0c071b",
+          "#28194b",
+          "#46317b",
+          "#664fa6",
+          "#8670cc",
+          "#a896e9",
+          "#cbbffe",
+          "#efeaff"
+        ]
+      },
+      "sugar-ink": {
+        "role": "secondary",
+        "displayName": "Damask Rose Ink",
+        "canonical": "oklch(51.2% 0.145 9.0)",
+        "tonalRamp": [
+          "#180408",
+          "#440d1c",
+          "#712035",
+          "#9b3c52",
+          "#c25e72",
+          "#e28696",
+          "#fab3be",
+          "#ffe4e9"
+        ]
+      },
+      "fiber-ink": {
+        "role": "secondary",
+        "displayName": "Pistachio Ink",
+        "canonical": "oklch(49.7% 0.120 132.9)",
+        "tonalRamp": [
+          "#060e02",
+          "#172c03",
+          "#2d4c10",
+          "#496e29",
+          "#69904b",
+          "#8eb274",
+          "#b8d3a5",
+          "#e6f4de"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Walnut Hover",
+        "canonical": "oklch(35.1% 0.025 49.6)",
+        "tonalRamp": [
+          "#0e0a09",
+          "#2b231f",
+          "#4b3f39",
+          "#6c5e56",
+          "#8e7f77",
+          "#b0a29a",
+          "#d2c7c1",
+          "#f3edea"
+        ]
+      },
+      "accent-hover": {
+        "role": "secondary",
+        "displayName": "Saffron Hover",
+        "canonical": "oklch(79.2% 0.150 77.4)",
+        "tonalRamp": [
+          "#140800",
+          "#3b1d00",
+          "#633600",
+          "#8a5400",
+          "#ae7600",
+          "#ce9b47",
+          "#e9c288",
+          "#feecd1"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Burnt Saffron Focus",
+        "canonical": "oklch(60.6% 0.136 65.3)",
+        "tonalRamp": [
+          "#150700",
+          "#3e1a00",
+          "#673200",
+          "#8e5000",
+          "#b37125",
+          "#d3975a",
+          "#edbf93",
+          "#ffead5"
+        ]
+      },
+      "danger-bg": {
+        "role": "neutral",
+        "displayName": "Danger Ground",
+        "canonical": "oklch(95.5% 0.016 17.4)",
+        "tonalRamp": [
+          "#0d0a0a",
+          "#292323",
+          "#493f3f",
+          "#695e5e",
+          "#8b7f7f",
+          "#ada2a2",
+          "#cfc7c7",
+          "#f1eded"
+        ]
+      },
+      "status-under": {
+        "role": "tertiary",
+        "displayName": "Status Under",
+        "canonical": "oklch(84.3% 0.118 81.9)",
+        "tonalRamp": [
+          "#120900",
+          "#352000",
+          "#5a3b00",
+          "#7e5a00",
+          "#a17b2e",
+          "#c29f5f",
+          "#e0c597",
+          "#f9edd7"
+        ]
+      },
+      "status-on": {
+        "role": "tertiary",
+        "displayName": "Status On",
+        "canonical": "oklch(84.4% 0.104 127.5)",
+        "tonalRamp": [
+          "#080d03",
+          "#1d2a06",
+          "#364a15",
+          "#526b2e",
+          "#738d4f",
+          "#97af78",
+          "#bed1a7",
+          "#e9f2df"
+        ]
+      },
+      "status-over": {
+        "role": "tertiary",
+        "displayName": "Status Over",
+        "canonical": "oklch(77.5% 0.105 15.3)",
+        "tonalRamp": [
+          "#150607",
+          "#3d171b",
+          "#662d33",
+          "#8e4950",
+          "#b36a70",
+          "#d39094",
+          "#eebabc",
+          "#ffe7e8"
+        ]
+      },
+      "banner-bg": {
+        "role": "neutral",
+        "displayName": "Plan Banner Parchment",
+        "canonical": "oklch(94.5% 0.031 86.5)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#29251b",
+          "#484133",
+          "#686050",
+          "#8a8270",
+          "#aca494",
+          "#cec9bc",
+          "#f1eee8"
+        ]
+      },
+      "banner-rule": {
+        "role": "neutral",
+        "displayName": "Plan Banner Rule",
+        "canonical": "oklch(87.3% 0.063 85.9)",
+        "tonalRamp": [
+          "#0e0b04",
+          "#2d240f",
+          "#4e4022",
+          "#705f3b",
+          "#91805b",
+          "#b3a382",
+          "#d4c8af",
+          "#f4eee2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "The day's calorie figure in the day panel, used only once."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The calorie figure in the phone day bar and the export page heading."
+      },
+      "title-lg": {
+        "displayName": "Title Large",
+        "purpose": "The share dialog title and target figures in the targets panel."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Meal names, the brand name, and the food-row kcal on phones."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text, inputs, buttons (600) and panel headings (700)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, macro names, the status line, small buttons and toasts."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Column headers, units, hints, field errors and the data source note."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-pop",
+        "value": "0 12px 32px -8px rgba(43, 33, 28, 0.28), 0 2px 6px rgba(43, 33, 28, 0.12)",
+        "purpose": "Floating layers: food picker popover, share dialog, toasts."
+      },
+      {
+        "name": "day-bar-lift",
+        "value": "0 -8px 24px -12px rgba(43, 33, 28, 0.5)",
+        "purpose": "Fixed phone day bar, cast upward."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px rgba(184, 110, 0, 0.18)",
+        "purpose": "Inputs on focus and the open picker trigger."
+      },
+      {
+        "name": "option-active",
+        "value": "inset 0 0 0 1px #dcddd5",
+        "purpose": "Keyboard-active option in the food picker."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single house easing for every transition and animation."
+      },
+      {
+        "name": "hover",
+        "value": "160ms",
+        "purpose": "Background, border and colour changes on controls."
+      },
+      {
+        "name": "press",
+        "value": "120ms",
+        "purpose": "1px downward nudge on active buttons."
+      },
+      {
+        "name": "pop",
+        "value": "160ms",
+        "purpose": "Picker popover and scrim fade-in."
+      },
+      {
+        "name": "dialog-toast",
+        "value": "200ms",
+        "purpose": "Share dialog rise/scale, toast enter/leave, sheet scrim fade."
+      },
+      {
+        "name": "picker-sheet-rise",
+        "value": "220ms",
+        "purpose": "Phone food picker sheet rising 24px."
+      },
+      {
+        "name": "scale-and-day-sheet",
+        "value": "260ms",
+        "purpose": "Spice scale and calorie bar width changes; day sheet slide."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "1ms",
+        "purpose": "prefers-reduced-motion collapses all transitions and animations."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "639px",
+        "purpose": "Food rows fold to three lines; food picker becomes a bottom sheet; meal column headers hide."
+      },
+      {
+        "name": "stacked",
+        "value": "899px",
+        "purpose": "Aside stacks above meals; desktop day panel hides; phone day bar and header share button appear."
+      }
+    ],
+    "spiceScale": {
+      "referencePosition": 0.8,
+      "max": "max(reference / 0.8, total) when a reference exists, else total",
+      "reference": {
+        "energy": "target tick (2px)",
+        "protein": "range bracket from low to high; high is the reference",
+        "others": "none"
+      },
+      "mealShades": [
+        1,
+        0.74,
+        0.56,
+        0.42,
+        0.32,
+        0.25
+      ],
+      "segmentGap": "2px",
+      "overHatch": "repeating-linear-gradient(-45deg, rgba(43, 33, 28, 0.55) 0 2px, transparent 2px 5px)",
+      "sizes": {
+        "sm": "4px",
+        "md": "8px",
+        "lg": "14px"
+      },
+      "track": "#4c3e35"
+    },
+    "layout": {
+      "contentMax": "1240px",
+      "asideWidth": "360px",
+      "headerHeight": "56px",
+      "exportMax": "720px",
+      "foodCols": "minmax(0,1fr) 72px minmax(0,124px) 60px 46px 46px 46px 46px 36px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Walnut commit action: Create link, Copy, Copy text.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Create link</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--r-sm, 6px); border: 1px solid transparent; font-family: var(--font, \"SansPro\", \"IranSans\", system-ui, -apple-system, \"Segoe UI\", sans-serif); font-weight: 600; font-size: 0.9375rem; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), border-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 120ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--focus, #b86e00); outline-offset: 2px; } .ds-btn svg { flex: none; } .ds-btn-primary { background: var(--walnut, #2b211c); color: var(--on-walnut, #f3f1ec); } .ds-btn-primary:hover { background: var(--action-hover, #46372f); }"
+    },
+    {
+      "name": "Accent Button (Share)",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Saffron share action, the one accent in the app.",
+      "html": "<button class=\"ds-btn ds-btn-accent\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6\"/></svg>Share plan</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--r-sm, 6px); border: 1px solid transparent; font-family: var(--font, \"SansPro\", \"IranSans\", system-ui, -apple-system, \"Segoe UI\", sans-serif); font-weight: 600; font-size: 0.9375rem; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), border-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 120ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--focus, #b86e00); outline-offset: 2px; } .ds-btn svg { flex: none; } .ds-btn-accent { background: var(--energy, #e39b1b); color: var(--walnut, #2b211c); } .ds-btn-accent:hover { background: var(--accent-hover, #f0ad33); }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "White hairline button for cancel and messenger targets.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Telegram</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--r-sm, 6px); border: 1px solid transparent; font-family: var(--font, \"SansPro\", \"IranSans\", system-ui, -apple-system, \"Segoe UI\", sans-serif); font-weight: 600; font-size: 0.9375rem; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), border-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 120ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--focus, #b86e00); outline-offset: 2px; } .ds-btn svg { flex: none; } .ds-btn-quiet { background: var(--panel, #ffffff); border-color: var(--rule, #dcddd5); color: var(--ink, #231b17); } .ds-btn-quiet:hover { background: var(--panel-2, #f6f7f3); border-color: var(--line-strong, #a9a39c); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "40px hairline field with burnt-saffron focus halo; danger border when invalid.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Weight</span><input class=\"ds-input\" placeholder=\"70\" inputmode=\"decimal\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; font-family: var(--font, \"SansPro\", \"IranSans\", system-ui, -apple-system, \"Segoe UI\", sans-serif); } .ds-label { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2, #4a413b); } .ds-input { min-height: 40px; padding: 0 12px; border-radius: var(--r-sm, 6px); border: 1px solid var(--rule, #dcddd5); background: var(--panel, #ffffff); color: var(--ink, #231b17); font: inherit; font-size: 0.9375rem; font-variant-numeric: tabular-nums; transition: border-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-input::placeholder { color: var(--faint, #77706a); } .ds-input:hover { border-color: #c3c4bb; } .ds-input:focus, .ds-input:focus-visible { outline: none; border-color: var(--focus, #b86e00); box-shadow: 0 0 0 3px rgba(184, 110, 0, 0.18); } .ds-input:active { border-color: var(--focus, #b86e00); } .ds-input[aria-invalid=\"true\"] { border-color: var(--danger, #a6252f); }"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "nav",
+      "refersTo": "lang-switch",
+      "description": "Header pill; each label set in its own script face.",
+      "html": "<div class=\"ds-lang\" role=\"group\" aria-label=\"Language\"><button lang=\"fa\" class=\"ds-lang-btn ds-on\" aria-pressed=\"true\">فا</button><button lang=\"en\" class=\"ds-lang-btn\" aria-pressed=\"false\">EN</button></div>",
+      "css": ".ds-lang { display: inline-flex; padding: 2px; border-radius: var(--r-sm, 6px); background: var(--walnut-2, #3a2e27); border: 1px solid var(--walnut-3, #4c3e35); } .ds-lang-btn { min-width: 36px; height: 28px; padding: 0 8px; border: 0; border-radius: 4px; background: transparent; color: var(--on-walnut-muted, #c4b8ad); font-size: 0.8125rem; font-weight: 700; cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-lang-btn[lang=\"fa\"] { font-family: \"IranSans\", sans-serif; } .ds-lang-btn[lang=\"en\"] { font-family: \"SansPro\", sans-serif; } .ds-lang-btn:hover { color: var(--on-walnut, #f3f1ec); } .ds-lang-btn:focus-visible { outline: 2px solid var(--focus, #b86e00); outline-offset: 2px; } .ds-lang-btn:active { transform: translateY(1px); } .ds-lang-btn.ds-on { background: var(--on-walnut, #f3f1ec); color: var(--walnut, #2b211c); }"
+    },
+    {
+      "name": "Spice Scale",
+      "kind": "custom",
+      "refersTo": "spice-scale-track",
+      "description": "Signature: one fixed scale, target tick at 80%, meal shades, hatch past target. Shown: energy 2,600 of 2,282 kcal over three meals.",
+      "html": "<div class=\"ds-scale\" role=\"img\" aria-label=\"Energy: 2,600 of 2,282 kcal\"><div class=\"ds-track\"><div class=\"ds-fill\"><span class=\"ds-seg\" style=\"width:31%;opacity:1\"></span><span class=\"ds-seg\" style=\"width:37%;opacity:.74\"></span><span class=\"ds-seg\" style=\"width:19%;opacity:.56\"></span></div><span class=\"ds-over\" style=\"inset-inline-start:70.2%;width:17.6%\"></span></div><span class=\"ds-tick\" style=\"inset-inline-start:70.2%\"></span></div><div class=\"ds-scale\" role=\"img\" aria-label=\"Protein: 123 g, target 98 to 180 g\" style=\"--h:8px\"><div class=\"ds-track\"><div class=\"ds-fill\"><span class=\"ds-seg ds-protein\" style=\"width:18%;opacity:1\"></span><span class=\"ds-seg ds-protein\" style=\"width:24%;opacity:.74\"></span><span class=\"ds-seg ds-protein\" style=\"width:12%;opacity:.56\"></span></div></div><span class=\"ds-bracket\" style=\"inset-inline-start:43.6%;width:36.4%\"></span></div>",
+      "css": ":host { display: block; } .ds-scale { --h: 14px; position: relative; width: 100%; max-width: 320px; padding: 4px 0; margin-bottom: 10px; background: var(--walnut, #2b211c); box-shadow: 0 0 0 12px var(--walnut, #2b211c); } .ds-track { position: relative; height: var(--h); border-radius: 3px; overflow: hidden; background: var(--walnut-3, #4c3e35); } .ds-fill { display: flex; gap: 2px; height: 100%; } .ds-seg { display: block; height: 100%; min-width: 2px; background: var(--energy, #e39b1b); transition: width 260ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-seg.ds-protein { background: var(--protein, #c8323c); } .ds-over { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(-45deg, rgba(43, 33, 28, 0.55) 0 2px, transparent 2px 5px); pointer-events: none; } .ds-tick { position: absolute; top: 0; bottom: 0; width: 2px; margin-inline-start: -1px; border-radius: 1px; background: var(--on-walnut, #f3f1ec); } .ds-bracket { position: absolute; top: 0; bottom: 0; border: 2px solid var(--on-walnut, #f3f1ec); border-radius: 3px; pointer-events: none; } .ds-scale:focus-visible { outline: 2px solid var(--focus, #b86e00); outline-offset: 2px; } .ds-scale:hover .ds-seg { filter: none; } .ds-scale:active { opacity: 1; }"
+    },
+    {
+      "name": "Food Row",
+      "kind": "custom",
+      "refersTo": "food-row",
+      "description": "Compact single-line food row: picker, amount, unit, five tabular nutrient cells, remove, and a saffron calorie bar on the day scale.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-pick\">Oats, whole grain, rolled<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button><input class=\"ds-amt\" value=\"80\" aria-label=\"Amount\"><span class=\"ds-unit\">grams</span><span class=\"ds-n ds-k\">303</span><span class=\"ds-n\">11</span><span class=\"ds-n\">54</span><span class=\"ds-n\">1</span><span class=\"ds-n\">8</span><button class=\"ds-x\" aria-label=\"Remove food\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3\"/></svg></button><span class=\"ds-kbar\" style=\"width:16%\"></span></div>",
+      "css": ".ds-row { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 72px minmax(0,124px) 60px 46px 46px 46px 46px 36px; align-items: center; column-gap: 8px; padding: 8px 12px 10px; background: var(--panel, #ffffff); border-bottom: 1px solid var(--rule-soft, #eceee8); font-family: var(--font, \"SansPro\", \"IranSans\", system-ui, -apple-system, \"Segoe UI\", sans-serif); font-size: 0.9375rem; color: var(--ink, #231b17); } .ds-pick, .ds-amt, .ds-unit { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 0 10px 0 12px; border: 1px solid var(--rule, #dcddd5); border-radius: var(--r-sm, 6px); background: var(--panel, #ffffff); font: inherit; font-weight: 600; color: inherit; min-width: 0; } .ds-amt { font-weight: 400; font-variant-numeric: tabular-nums; width: 100%; } .ds-unit { font-weight: 400; } .ds-pick svg { color: var(--muted, #6b625b); flex: none; } .ds-pick:hover { border-color: #c3c4bb; } .ds-pick:focus-visible, .ds-amt:focus { outline: none; border-color: var(--focus, #b86e00); box-shadow: 0 0 0 3px rgba(184,110,0,0.18); } .ds-pick:active { border-color: var(--focus, #b86e00); } .ds-n { text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-k { font-weight: 700; } .ds-x { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--r-sm, 6px); background: transparent; color: var(--muted, #6b625b); cursor: pointer; justify-self: end; } .ds-x:hover { background: var(--danger-bg, #fbecec); color: var(--danger, #a6252f); } .ds-x:focus-visible { outline: 2px solid var(--focus, #b86e00); outline-offset: 2px; } .ds-x:active { transform: translateY(1px); } .ds-kbar { position: absolute; inset-inline-start: 12px; bottom: 3px; height: 3px; border-radius: 2px; background: var(--energy, #e39b1b); opacity: 0.85; }"
+    },
+    {
+      "name": "Day Panel",
+      "kind": "card",
+      "refersTo": "day-panel",
+      "description": "Walnut panel with the day's hero kcal figure, status line and spice scales.",
+      "html": "<section class=\"ds-day\"><div class=\"ds-head\"><h2>Today</h2><span class=\"ds-muted\">3 meals</span></div><div class=\"ds-hero\"><span class=\"ds-kcal\">1,550</span><span class=\"ds-muted\">of 2,282 kcal</span></div><p class=\"ds-status\">732 kcal left</p><div class=\"ds-track\"><span style=\"width:21.7%;opacity:1\"></span><span style=\"width:26%;opacity:.74\"></span><span style=\"width:13.4%;opacity:.56\"></span><i style=\"inset-inline-start:80%\"></i></div><button class=\"ds-share\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6\"/></svg>Share plan</button></section>",
+      "css": ".ds-day { width: 320px; background: var(--walnut, #2b211c); color: var(--on-walnut, #f3f1ec); border-radius: var(--r-lg, 14px); padding: 20px 20px 18px; font-family: var(--font, \"SansPro\", \"IranSans\", system-ui, -apple-system, \"Segoe UI\", sans-serif); } .ds-head { display: flex; justify-content: space-between; align-items: baseline; } .ds-head h2 { margin: 0; font-size: 0.9375rem; font-weight: 700; } .ds-muted { font-size: 0.8125rem; color: var(--on-walnut-muted, #c4b8ad); } .ds-hero { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; } .ds-kcal { font-size: 2.75rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; } .ds-status { margin: 6px 0 8px; font-size: 0.8125rem; font-weight: 600; color: #f2c46d; } .ds-track { position: relative; display: flex; gap: 2px; height: 14px; border-radius: 3px; background: var(--walnut-3, #4c3e35); } .ds-track span { display: block; height: 100%; background: var(--energy, #e39b1b); } .ds-track i { position: absolute; top: 0; bottom: 0; width: 2px; margin-inline-start: -1px; background: var(--on-walnut, #f3f1ec); } .ds-share { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 40px; margin-top: 20px; border: 0; border-radius: var(--r-sm, 6px); background: var(--energy, #e39b1b); color: var(--walnut, #2b211c); font: inherit; font-weight: 600; cursor: pointer; } .ds-share:hover { background: var(--accent-hover, #f0ad33); } .ds-share:focus-visible { outline: 2px solid var(--focus, #b86e00); outline-offset: 2px; } .ds-share:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented-checked",
+      "description": "Two-option radio group; checked option in solid walnut.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\" aria-label=\"Sex\"><label class=\"ds-opt ds-checked\"><input type=\"radio\" name=\"ds-sex\" checked>Male</label><label class=\"ds-opt\"><input type=\"radio\" name=\"ds-sex\">Female</label></div>",
+      "css": ".ds-seg { display: grid; grid-template-columns: 1fr 1fr; width: 280px; padding: 3px; border-radius: var(--r-sm, 6px); background: var(--panel-2, #f6f7f3); border: 1px solid var(--rule, #dcddd5); font-family: var(--font, \"SansPro\", \"IranSans\", system-ui, -apple-system, \"Segoe UI\", sans-serif); } .ds-opt { display: grid; place-items: center; min-height: 34px; border-radius: 4px; font-weight: 600; color: var(--muted, #6b625b); cursor: pointer; transition: background-color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), color 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; } .ds-opt:hover { color: var(--ink, #231b17); } .ds-opt:focus-within, .ds-opt:focus-visible { outline: 2px solid var(--focus, #b86e00); outline-offset: 1px; } .ds-opt:active { transform: translateY(1px); } .ds-opt.ds-checked { background: var(--walnut, #2b211c); color: var(--on-walnut, #f3f1ec); }"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Walnut notice with optional saffron action (Undo) and close.",
+      "html": "<div class=\"ds-toast\" role=\"status\"><span class=\"ds-msg\">Removed “Lunch”</span><button class=\"ds-act\">Undo</button><button class=\"ds-close\" aria-label=\"Close\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button></div>",
+      "css": ".ds-toast { display: flex; align-items: center; gap: 10px; width: 400px; padding: 10px 8px 10px 14px; border-radius: var(--r-md, 10px); background: var(--walnut, #2b211c); color: var(--on-walnut, #f3f1ec); box-shadow: var(--shadow-pop, 0 12px 32px -8px rgba(43,33,28,0.28), 0 2px 6px rgba(43,33,28,0.12)); font-family: var(--font, \"SansPro\", \"IranSans\", system-ui, -apple-system, \"Segoe UI\", sans-serif); font-size: 0.8125rem; font-weight: 600; } .ds-msg { flex: 1; } .ds-act { border: 0; background: transparent; color: var(--energy, #e39b1b); font: inherit; font-weight: 700; padding: 4px 8px; border-radius: 4px; cursor: pointer; } .ds-act:hover, .ds-close:hover { background: var(--walnut-2, #3a2e27); } .ds-act:focus-visible, .ds-close:focus-visible { outline: 2px solid var(--focus, #b86e00); outline-offset: 2px; } .ds-act:active, .ds-close:active { transform: translateY(1px); } .ds-close { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 4px; background: transparent; color: var(--on-walnut-muted, #c4b8ad); cursor: pointer; } .ds-close:hover { color: var(--on-walnut, #f3f1ec); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Attari's Counter",
+    "overview": "The planner is a Tehran spice seller's counter. A walnut-dark shell holds the scales and the till; the work happens on a cool whitewashed ground in white panels ruled by hairlines; and each nutrient keeps its own spice colour, saffron for energy, barberry for protein, borage for carbohydrate, damask rose for sugar and pistachio for fiber. The day is weighed against its target the way a merchant weighs saffron: one fixed scale, a tick where the target sits, and the figure always in reach.\n\nThis world replaced the previous PrimeVue look (the Aura light-green theme with PrimeIcons, Tippy tooltips, animate.css and the Shareon buttons, under a `#36ff00` theme colour). All of that is gone. The app now ships one hand-written stylesheet (`assets/css/main.scss`), scoped component styles, inline SVG icons and a walnut `#2B211C` browser theme colour. It turns away from the usual look of a nutrition app: white cards, a green progress ring and grey tables.\n\nDensity is a virtue here. Rows are compact and run on a single line where the screen allows, figures are tabular and aligned to the inline end, and hierarchy comes from scale and weight alone, without decorative type. Persian (RTL) is the default and English (LTR) is its equal. Neither is the mirror of the other.",
+    "keyCharacteristics": [
+      "Walnut shell (header, day panel, phone day bar, toasts) over a whitewash ground with white, hairline-ruled work panels.",
+      "Five flat spice colours, one per nutrient, in a fixed order: energy, protein, carbohydrate, sugar, fiber.",
+      "The spice scale: one fixed scale, the target at 80% of the track, segmented by meal, hatched past the target.",
+      "A single workhorse sans per script (Source Sans Pro, IRANSans with Farsi numerals), tabular figures everywhere.",
+      "Flat at rest. Only floating layers (popover, sheet, dialog, toast, phone day bar) cast a shadow."
+    ],
+    "rules": [
+      {
+        "name": "The Spice Ledger Rule",
+        "body": "Each nutrient owns exactly one colour, in the order energy, protein, carbohydrate, sugar, fiber, and that order is the column order everywhere. Fills (`--energy` and the rest) are used for bars and 8px swatches. On white, text uses the `-ink` variant.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Accent Rule",
+        "body": "Saffron is the only spice that also does an action job, and that job is sharing: the share button, the skip link and the toast action. Barberry's ink doubles as danger. Pistachio doubles only as \"good\": the on-target status, the success toast icon and the selected check in the picker. Borage and rose carry nutrient data only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scale-Not-Style Rule",
+        "body": "Hierarchy is carried by size and weight steps from one ramp (12/13/15/17/20/24/44). Tracking tightens only on the big figures (-0.01em to -0.03em), and there are no italics, uppercase labels or second families.",
+        "section": "typography"
+      },
+      {
+        "name": "The Script's Own Face Rule",
+        "body": "Each language label in the language switch is set in its own script's face (فا in IRANSans, EN in Source Sans), whatever the current locale.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Counter Rule",
+        "body": "No panel, card, row or button casts a shadow. A shadow means the layer floats and will go away (popover, sheet, dialog, toast, day bar).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** colour a nutrient only with its own spice: `--energy`, `--protein`, `--carbohydrate`, `--sugar` or `--fiber` for fills and swatches, and the matching `-ink` for text on white.",
+      "**Do** keep the nutrient order energy, protein, carbohydrate, sugar, fiber in every column, legend, total and export line.",
+      "**Do** draw every target-bearing bar on the one fixed scale, with the reference at 80% of the track (`max(reference / 0.8, total)`), and hatch whatever passes it.",
+      "**Do** use the meal shade sequence (1, 0.74, 0.56, 0.42, 0.32, 0.25) wherever meals split a bar or appear in its legend, and keep the legend in step with the scale.",
+      "**Do** set every figure in tabular numerals, aligned to the inline end, formatted with `useFormat().fmt` so Persian shows Persian digits.",
+      "**Do** use logical properties, and add a `.rtl` mirror whenever a padding shorthand is asymmetric. Mirror only directional icons.",
+      "**Do** keep the walnut shell (`#2b211c`) for the header, the day panel, the phone day bar and its sheet, and toasts. Do the work on white panels over the `#edefea` ground.",
+      "**Do** keep panels flat with 1px hairlines and 14px corners, and keep shadows for layers that float."
+    ],
+    "donts": [
+      "**Don't** use borage or rose for anything except their nutrient, and don't give any spice an action or decorative job beyond the ones already in place: saffron for sharing, barberry ink for danger, pistachio for \"good\".",
+      "**Don't** use gradients on surfaces or data fills. The spice fills are flat. The only gradients are the over-target hatch and the loading shimmer.",
+      "**Don't** give each nutrient its own scale maximum when it has a target, and don't replace the tick or bracket with a ring, gauge or percentage badge.",
+      "**Don't** bring back the PrimeVue Aura theme, PrimeIcons, Tippy tooltips, animate.css or the green `#36ff00` theme colour.",
+      "**Don't** add a display face, italics or uppercase eyebrow labels. Hierarchy uses the 12/13/15/17/20/24/44 ramp and weight.",
+      "**Don't** put shadows on cards, rows or buttons.",
+      "**Don't** treat English as the primary layout and Persian as a flip. Check both directions, both digit scripts and both faces."
+    ]
+  }
+}

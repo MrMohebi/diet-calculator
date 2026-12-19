@@ -1,88 +1,94 @@
 import clonedeep from 'lodash.clonedeep'
 import {useDBStore} from "~/composables/db/db.store";
 import {useNutrients} from "~/composables/nutrients/useNutrients";
-import { useToast } from "primevue/usetoast";
+import {useToast} from "~/composables/useToast";
 import type {IPlan} from "~/composables/plans/plans.interface";
 import {usePlansStore} from "~/composables/plans/plans.store";
 import {useNutrientsStore} from "~/composables/nutrients/nutrients.store";
+
 export const usePlans = () => {
-  const {supabase, dBName} = storeToRefs(useDBStore())
-  const {selectedPlan} = storeToRefs(usePlansStore())
+  const dbStore = useDBStore()
+  const {supabase, dBName} = storeToRefs(dbStore)
+  const plansStore = usePlansStore()
+  const {selectedPlan} = storeToRefs(plansStore)
   const nutrientsStore = useNutrientsStore()
-  const { locale,t } = useI18n()
-  const {meals,} = useNutrients()
-  const toast = useToast();
+  const {locale, t} = useI18n()
+  const {meals, hasAnyFood} = useNutrients()
+  const {show} = useToast()
 
-  const title = ref('')
-  const details = ref('')
-  const author = ref('')
-
-  const savedPlanId = ref(-1)
-
-  const planInfoDialog = ref(false)
-  const copyLinkDialog = ref(false)
-
+  const shareOpen = useState('shareOpen', () => false)
+  const savedPlanId = useState('savedPlanId', () => -1)
   const sharePlanLoading = ref(false)
+  const loadingPlan = useState('loadingPlan', () => false)
 
-  const sharePlan = async () =>{
-    if( supabase.value == null) {
-      await useDBStore().initSupabase()
-      await sharePlan()
-      return;
+  const planLink = computed(() => {
+    if (savedPlanId.value <= 0 || typeof window === 'undefined') return ''
+    return `${window.location.origin}${window.location.pathname}?planId=${savedPlanId.value}`
+  })
+
+  const ensureClient = () => {
+    if (supabase.value == null) {
+      dbStore.initSupabase()
     }
+    return supabase.value
+  }
 
-    if(title.value.length < 3 || author.value.length < 3 || meals.value.length < 2){
-      toast.add({ severity: 'error', summary: t('pleasFillRequiredFields'),  life: 3000 });
+  const sharePlan = async (form: { title: string, author: string, details: string }): Promise<boolean> => {
+    if (!hasAnyFood.value) {
+      show({tone: 'error', message: t('shareNeedsFood')})
+      return false
+    }
+    const client = ensureClient()
+    if (!client) {
+      show({tone: 'error', message: t('shareFailed')})
       return false
     }
 
     sharePlanLoading.value = true
-    const { error,data } = await supabase.value.from(dBName.value).insert({
-        title:title.value,
-        lang:locale.value,
-        author:author.value,
-        details:details.value,
-        meals:meals.value
-      } as IPlan).select()
+    const {error, data} = await client.from(dBName.value).insert({
+      title: form.title.trim(),
+      lang: locale.value,
+      author: form.author.trim(),
+      details: form.details.trim(),
+      meals: meals.value
+    } as IPlan).select()
     sharePlanLoading.value = false
 
-
-    if(error == null && !!data){
-      toast.add({ severity: 'success', summary: t('savedSuccessfully') ,  life: 3000 });
+    if (error == null && !!data && data.length > 0) {
       savedPlanId.value = data[0]['id']
-      planInfoDialog.value = false
-      copyLinkDialog.value = true
-    }else {
-      console.log(error)
-      toast.add({ severity: 'error', summary: error?.message ,  life: 3000 });
+      show({tone: 'success', message: t('savedSuccessfully')})
+      return true
     }
+    console.error(error)
+    show({tone: 'error', message: `${t('shareFailed')} ${error?.message ?? ''}`.trim()})
+    return false
   }
 
-  const getPlan = async (id:number): Promise<void> => {
-    if( supabase.value == null) {
-      await useDBStore().initSupabase()
-      await getPlan(id)
-      return;
-    }
-
-    const {data, error} = await supabase.value.from(dBName.value).select().eq('id',id)
-    if(data !== null && error == null && data.length > 0){
+  const getPlan = async (id: number): Promise<void> => {
+    const client = ensureClient()
+    if (!client) return
+    loadingPlan.value = true
+    const {data, error} = await client.from(dBName.value).select().eq('id', id)
+    loadingPlan.value = false
+    if (data !== null && error == null && data.length > 0) {
       selectedPlan.value = clonedeep(data[0])
       nutrientsStore.loadFromPlan(selectedPlan.value.meals)
+    } else {
+      show({tone: 'error', message: t('planNotFound')})
     }
   }
 
+  const closePlan = () => plansStore.$reset()
 
-  return{
-    planInfoDialog,
+  return {
+    shareOpen,
     sharePlan,
-    title,
-    author,
-    details,
     sharePlanLoading,
-    copyLinkDialog,
     savedPlanId,
+    planLink,
     getPlan,
-    selectedPlan
+    loadingPlan,
+    selectedPlan,
+    closePlan,
   }
 }
